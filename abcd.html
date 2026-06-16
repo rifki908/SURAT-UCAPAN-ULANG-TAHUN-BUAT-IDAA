@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Idaa ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ffe6fa,#fbc2eb,#c7d2ff);
+}
+
+/* HIASAN JATUH */
+.falling{
+position:absolute;
+top:-50px;
+font-size:18px;
+animation:fall linear infinite;
+opacity:.9;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* CONTAINER */
+.container{
+position:relative;
+z-index:10;
+}
+
+/* ENVELOPE */
+.envelope{
+position:relative;
+width:420px;
+height:340px;
+background:#f7a8ca;
+border-radius:8px 8px 15px 15px;
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+cursor:pointer;
+transition:.3s;
+overflow:visible;
+}
+
+.envelope:hover{
+transform:translateY(-8px);
+}
+
+.flap{
+position:absolute;
+top:-10px;
+left:0;
+width:0;
+height:0;
+border-left:210px solid transparent;
+border-right:210px solid transparent;
+border-top:180px solid #f391b9;
+transform-origin:top;
+transition:.8s ease;
+z-index:20;
+filter:drop-shadow(0 5px 10px rgba(0,0,0,.15));
+}
+
+.pocket{
+position:absolute;
+bottom:0;
+left:0;
+width:0;
+height:0;
+border-left:210px solid #f9bad4;
+border-right:210px solid #f9bad4;
+border-bottom:220px solid #fcbad3;
+z-index:3;
+}
+
+.letter{
+position:absolute;
+top:35px;
+left:25px;
+right:25px;
+height:260px;
+background:#fff;
+border-radius:15px;
+border:2px dashed #fbc2eb;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+padding:18px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+transform:translateY(10px);
+transition:.8s cubic-bezier(.68,-0.55,.265,1.55);
+z-index:2;
+overflow:visible;
+
+/* 🔥 TAMBAHAN INI BIAR KARTU BISA KELUAR MULUS */
+will-change: transform;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-180px);
+z-index:30;
+}
+
+.letter h1{
+font-family:'Dancing Script',cursive;
+color:#d63384;
+font-size:28px;
+}
+
+/* HINT */
+.hint{
+position:absolute;
+bottom:-50px;
+width:100%;
+text-align:center;
+color:#d63384;
+font-weight:500;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+.click-layer{
+position:absolute;
+inset:0;
+z-index:20;
+cursor:pointer;
+}
+
+/* CARD UMUM */
+.card{
+position:absolute;
+top:-40px;
+left:50%;
+transform:translateX(-50%) scale(.8);
+width:350px;
+background:white;
+border-radius:20px;
+padding:18px;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+opacity:0;
+pointer-events:none;
+transition:.8s cubic-bezier(.2,.9,.2,1);
+z-index:50;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:14px;
+}
+
+.card span{
+display:block;
+margin-top:10px;
+font-weight:600;
+color:#d63384;
+font-size:15px;
+}
+
+/* CARD UCAPAN */
+.card-text{
+width:390px;
+max-height:560px;
+overflow-y:auto;
+text-align:left;
+padding:22px;
+}
+
+.card-text::-webkit-scrollbar{
+width:6px;
+}
+
+.card-text::-webkit-scrollbar-thumb{
+background:#f7a8ca;
+border-radius:20px;
+}
+
+.title-text{
+font-family:'Dancing Script',cursive;
+font-size:38px;
+color:#d63384;
+text-align:center;
+margin-bottom:15px;
+}
+
+.birthday-message{
+font-size:13px;
+line-height:1.9;
+color:#555;
+}
+
+.birthday-message p{
+margin-bottom:14px;
+}
+
+.card.show{
+opacity:1;
+pointer-events:auto;
+transform:translate(-50%,-320px) scale(1);
+}
+
+.card.up{
+opacity:0;
+transform:translate(-50%,-600px) scale(.7);
+}
+
+.letter.up{
+opacity:0;
+transform:translateY(-550px) scale(.8);
+transition:.8s cubic-bezier(.2,.9,.2,1);
+}
+
+/* ===== BUNGA CANTIK SETELAH KARTU HILANG ===== */
+.flower{
+position:fixed;
+top:-50px;
+font-size:22px;
+animation:flowerFall linear forwards;
+pointer-events:none;
+z-index:9999;
+opacity:0.95;
+filter: drop-shadow(0 0 6px rgba(255, 105, 180, 0.6));
+}
+
+@keyframes flowerFall{
+0%{
+transform:translateY(-10vh) rotate(0deg) scale(0.8);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg) scale(1.2);
+opacity:0;
+}
+}
+
+/* glow background ringan */
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:radial-gradient(circle, rgba(255,192,203,0.15), transparent 60%);
+pointer-events:none;
+}
+
+/* ===== ICON PEREMPUAN JILBAB IMUT ===== */
+.hijab-girl{
+width:120px;
+height:120px;
+margin-bottom:12px;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* kepala */
+.face{
+width:80px;
+height:80px;
+background:#ffe3ec;
+border-radius:50%;
+position:relative;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+/* jilbab */
+.hijab{
+position:absolute;
+width:110px;
+height:95px;
+background:linear-gradient(135deg,#d63384,#ff7aa2);
+border-radius:60% 60% 70% 70%;
+top:-15px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+/* mata */
+.eye{
+width:8px;
+height:8px;
+background:#222;
+border-radius:50%;
+position:absolute;
+top:30px;
+}
+
+.eye.left{left:22px;}
+.eye.right{right:22px;}
+
+/* pipi */
+.blush{
+width:10px;
+height:10px;
+background:#ff6f9c;
+border-radius:50%;
+position:absolute;
+top:42px;
+opacity:0.5;
+}
+
+.blush.left{left:10px;}
+.blush.right{right:10px;}
+
+/* senyum */
+.smile{
+width:18px;
+height:10px;
+border-bottom:2px solid #d63384;
+border-radius:0 0 20px 20px;
+position:absolute;
+top:52px;
+left:50%;
+transform:translateX(-50%);
+}
+
+</style>
+</head>
+<body>
+
+<!-- HIASAN -->
+<script>
+const icons=["💖","🌸","✨","🎀","🦋","🌷","💫","🌼"];
+
+for(let i=0;i<25;i++){
+let d=document.createElement("div");
+d.className="falling";
+d.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(4+Math.random()*6)+"s";
+d.style.fontSize=(14+Math.random()*18)+"px";
+document.body.appendChild(d);
+}
+</script>
+
+<!-- MUSIK -->
+<audio id="bgm" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="envelope" id="env">
+
+<div class="flap"></div>
+<div class="pocket"></div>
+
+<div class="letter">
+
+<h1 style="
+font-size:32px;
+margin-bottom:12px;
+font-family:'Dancing Script',cursive;
+color:#d63384;
+text-align:center;
+">
+Happy Birthday 🎂
+</h1>
+
+<div class="hijab-girl">
+  <div class="hijab"></div>
+  <div class="face">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+    <div class="smile"></div>
+  </div>
+</div>
+
+<p style="
+font-size:14px;
+font-weight:600;
+color:#d63384;
+text-align:center;
+line-height:1.5;
+">
+Selamat Ulang Tahun Yaahhh Idaa 🎀
+</p>
+
+</div>
+
+<!-- KARTU UCAPAN -->
+<div class="card card-text" id="card2">
+
+<h1 class="title-text">
+💌 Untuk Idaa
+</h1>
+
+<div class="birthday-message">
+
+<p>
+Widih udah 18 tahun aja nih, selamat yee udah makin dewasa🤠
+</p>
+
+<p>
+Buat kamu, saya doain selalu dimudahkan setiap jalan kamu meraih semua hal yang kamu impikan, jangan lupa selalu bersyukur sama apa yang kamu miliki sekarang, jangan lupain saya yee pas kamu sukses nanti 😌
+</p>
+
+<p>
+Selamat juga yaa udah keterima di UM, kerennn bangett, saya percaya kamu bisa hebat di kampus itu, harus tetap semangat pas kuliah nanti, jaga kesehatan, sama jangan lupa sholat🙂
+</p>
+
+<p>
+Saat di sana selalu jaga diri yaa, selektif milih teman, jangan menyendiri, usahain punya banyak kenalan di daerah orang, jangan keseringan nonton drakor yang nanti kamu lama tidurnya dan berakhir sakit🙃
+</p>
+
+<p>
+Jangan kamu sia sia kan potensi diri kamu dengan terlena dengan dunia perkuliahan nanti, tetap jaga diri biar ga kebawa arus, dan setiap struggle di dunia perkuliahan nanti jangan pernah nyerah buat ngadepinnya😤
+</p>
+
+<p>
+Senang banget bisa kenal kamu, bisa akrab sama kamu, bisa lebih asik sama kamu. Ga pernah terpikirkan sebelum nya saya bakal pertama kali ngucapin selamat ultah ke seseorang yang seperti ini, dan saya udah praktekin materi HTML nya pak Adi lewat ini 😁hehehe
+</p>
+
+<p>
+Maaf banget saya ga tepatin janji saya lagi, ga jadi saya kasih kamu hadiah fisik (lebih tepat nya uang saya abis buat ngurus mandiri🥲), saya tau kamu muak sama permintaan maaf saya, tapi tenang aja, I think, this time is my last apology😄
+</p>
+
+<p>
+Semangat terus yaahhhh, jangan lupa senyum😊</p>
+
+</div>
+
+</div>
+
+<div class="click-layer" onclick="handleClick()"></div>
+
+</div>
+
+<div class="hint" id="hint">
+Sentuh amplopnya 🎀
+</div>
+
+</div>
+
+<script>
+
+let state=0;
+
+const env=document.getElementById("env");
+const letter=document.querySelector(".letter");
+const card2=document.getElementById("card2");
+const bgm=document.getElementById("bgm");
+
+function handleClick(){
+
+if(state===0){
+
+env.classList.add("open");
+document.getElementById("hint").style.display="none";
+
+bgm.play();
+
+state=1;
+return;
+}
+
+function spawnFlowers(){
+const flowers = ["🌸","🌷","🌺","💐","🌼","🌹","✨","🦋"];
+
+for(let i=0;i<40;i++){
+let f = document.createElement("div");
+f.className = "flower";
+f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+
+f.style.left = Math.random()*100 + "vw";
+f.style.animationDuration = (3 + Math.random()*4) + "s";
+f.style.fontSize = (16 + Math.random()*20) + "px";
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(), 7000);
+}
+}
+
+if(state===1){
+
+letter.classList.add("up");
+
+setTimeout(()=>{
+letter.style.display="none";
+card2.classList.add("show");
+state=2;
+},700);
+
+return;
+}
+
+if(state===2){
+
+card2.classList.add("up");
+
+setTimeout(()=>{
+spawnFlowers();
+},700);
+
+}
+}
+
+</script>
+
+</body>
+</html>
